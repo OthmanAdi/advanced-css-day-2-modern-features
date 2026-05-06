@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Modern CSS Demo · Starter</title>
+<style>
+  /* ========================================
+     LAYER 1 — PRIMITIVES
+     ======================================== */
+  :root {
+    --color-slate-50:  #f8fafc;
+    --color-slate-100: #f1f5f9;
+    --color-slate-300: #cbd5e1;
+    --color-slate-500: #64748b;
+    --color-slate-700: #334155;
+    --color-slate-900: #0f172a;
+    --color-indigo-500: #6366f1;
+  }
+
+  /* ========================================
+     LAYER 2 — SEMANTIC
+     ======================================== */
+  :root {
+    --color-brand: var(--color-indigo-500);
+    --color-text-primary: var(--color-slate-900);
+    --color-text-muted: var(--color-slate-500);
+    --color-bg-canvas: var(--color-slate-50);
+    --color-bg-surface: white;
+    --color-border-default: var(--color-slate-100);
+  }
+
+  /* ========================================
+     LAYER 3 — COMPONENT
+     We add to this layer in class today.
+     ======================================== */
+  :root {
+    --radius-card: 0.75rem;
+    --spacing-card: 1.5rem;
+    /* TODO Block A: --opacity-card-dim */
+    /* TODO Block C: --color-card-tint, --color-card-border-hover, --color-button-hover */
+  }
+
+  /* RESET + BASE */
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: system-ui, -apple-system, sans-serif;
+    background: var(--color-bg-canvas);
+    color: var(--color-text-primary);
+    padding: 3rem 2rem;
+    min-height: 100vh;
+    line-height: 1.5;
+  }
+
+  .page-title {
+    font-size: 2.5rem;
+    font-weight: 800;
+    margin-bottom: 0.5rem;
+    letter-spacing: -0.02em;
+  }
+  .page-subtitle {
+    color: var(--color-text-muted);
+    margin-bottom: 3rem;
+    font-size: 1.05rem;
+  }
+
+  .section {
+    margin-bottom: 4rem;
+    max-width: 1100px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .section h2 {
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin-bottom: 0.4rem;
+  }
+  .section .lead {
+    color: var(--color-text-muted);
+    margin-bottom: 1.5rem;
+  }
+
+  /* ========================================
+     FEATURE 1 — :has()  (TODO in Block A)
+     ======================================== */
+  .grid-has {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1rem;
+  }
+  .card {
+    background: var(--color-bg-surface);
+    border: 1px solid var(--color-border-default);
+    border-radius: var(--radius-card);
+    padding: var(--spacing-card);
+    transition: opacity 0.2s ease, transform 0.2s ease, border-color 0.2s ease;
+  }
+  .card h3 { font-size: 1.05rem; font-weight: 700; margin-bottom: 0.4rem; }
+  .card p { color: var(--color-text-muted); font-size: 0.92rem; }
+
+  /* TODO Block A: add :has() rule here */
+
+  /* ========================================
+     FEATURE 2 — @container  (TODO in Block B)
+     ======================================== */
+  .container-demo {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+  }
+  @media (max-width: 700px) {
+    .container-demo { grid-template-columns: 1fr; }
+  }
+  .container-wrapper {
+    /* TODO Block B: container-type: inline-size */
+    border: 1px dashed var(--color-slate-300);
+    padding: 0.75rem;
+    border-radius: var(--radius-card);
+    background: var(--color-bg-canvas);
+  }
+  .container-wrapper > .label {
+    font-size: 0.7rem;
+    color: var(--color-text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-bottom: 0.5rem;
+    font-family: ui-monospace, monospace;
+  }
+  .container-card {
+    background: var(--color-bg-surface);
+    border: 1px solid var(--color-border-default);
+    border-radius: var(--radius-card);
+    padding: var(--spacing-card);
+  }
+  .container-card .img-block {
+    width: 100%;
+    height: 80px;
+    background: var(--color-brand);
+    border-radius: 0.5rem;
+    margin-bottom: 0.75rem;
+  }
+  .container-card h3 { font-size: 1rem; margin-bottom: 0.3rem; }
+  .container-card p { color: var(--color-text-muted); font-size: 0.88rem; }
+
+  /* TODO Block B: add @container query here */
+
+  /* ========================================
+     FEATURE 3 — color-mix()  (TODO in Block C)
+     ======================================== */
+  .color-mix-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 1rem;
+  }
+  .swatch {
+    background: var(--color-bg-surface);
+    border: 1px solid var(--color-border-default);
+    border-radius: var(--radius-card);
+    padding: 1rem;
+  }
+  .swatch .preview {
+    height: 80px;
+    border-radius: 0.5rem;
+    margin-bottom: 0.75rem;
+  }
+  .swatch h4 {
+    font-size: 0.85rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin-bottom: 0.2rem;
+  }
+  .swatch code {
+    font-family: ui-monospace, monospace;
+    font-size: 0.72rem;
+    color: var(--color-text-muted);
+    word-break: break-all;
+  }
+
+  .swatch-base    .preview { background: var(--color-brand); }
+  /* TODO Block C: --color-card-tint, --color-card-border-hover, --color-button-hover */
+  .swatch-tint    .preview { background: var(--color-bg-surface); }
+  .swatch-border  .preview { background: var(--color-bg-surface); }
+  .swatch-hover   .preview { background: var(--color-bg-surface); }
+</style>
+</head>
+<body>
+
+<div class="section">
+  <h1 class="page-title">Modern CSS Demo · Starter</h1>
+  <p class="page-subtitle">Drei Features. Drei Sektionen. Wir bauen sie zusammen.</p>
+</div>
+
+<!-- FEATURE 1 — :has() -->
+<div class="section">
+  <h2>1. <code>:has()</code> — Hover-Detection</h2>
+  <p class="lead">Jetzt: hover macht nichts. Wir adden in Block A die :has()-Regel.</p>
+  <div class="grid-has">
+    <div class="card"><h3>Card One</h3><p>Hover über mich.</p></div>
+    <div class="card"><h3>Card Two</h3><p>Pure CSS.</p></div>
+    <div class="card"><h3>Card Three</h3><p>Kein useState.</p></div>
+    <div class="card"><h3>Card Four</h3><p>:has() ist der Move.</p></div>
+  </div>
+</div>
+
+<!-- FEATURE 2 — @container -->
+<div class="section">
+  <h2>2. <code>@container</code> — Component-Responsivität</h2>
+  <p class="lead">Jetzt: beide Cards sehen gleich aus. Wir adden in Block B die @container-Query.</p>
+  <div class="container-demo">
+    <div class="container-wrapper" style="max-width: 280px;">
+      <div class="label">Wrapper: 280px</div>
+      <div class="container-card">
+        <div class="img-block"></div>
+        <h3>Schmaler Container</h3>
+        <p>Layout vertikal.</p>
+      </div>
+    </div>
+    <div class="container-wrapper">
+      <div class="label">Wrapper: full width</div>
+      <div class="container-card">
+        <div class="img-block"></div>
+        <h3>Breiter Container</h3>
+        <p>Sollte horizontal sein. Ist es noch nicht.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FEATURE 3 — color-mix() -->
+<div class="section">
+  <h2>3. <code>color-mix(in oklch, ...)</code> — DRY für Farben</h2>
+  <p class="lead">Jetzt: nur Brand. Drei leere Felder. Wir füllen sie in Block C mit color-mix.</p>
+  <div class="color-mix-grid">
+    <div class="swatch swatch-base">
+      <div class="preview"></div>
+      <h4>Base</h4>
+      <code>var(--color-brand)</code>
+    </div>
+    <div class="swatch swatch-tint">
+      <div class="preview"></div>
+      <h4>Tint (TODO)</h4>
+      <code>noch leer</code>
+    </div>
+    <div class="swatch swatch-border">
+      <div class="preview"></div>
+      <h4>Border-Hover (TODO)</h4>
+      <code>noch leer</code>
+    </div>
+    <div class="swatch swatch-hover">
+      <div class="preview"></div>
+      <h4>Button-Hover (TODO)</h4>
+      <code>noch leer</code>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>
